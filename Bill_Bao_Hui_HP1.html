@@ -517,10 +517,8 @@
 
             if (tongDong > tongHot) { 
 
-                q('[data-field="final_text_label"]').textContent = 'Phải Đóng:'; 
                 const amount = tongDong - tongHot;
-                q('[data-field="final_amount"]').textContent = formatTotalCurrency(amount); 
-                q('[data-field="final_formula_text"]').textContent = '=(1)-(2)'; 
+
                 
                 const qrRawData = kh.qr_bill_url; 
                 if (qrRawData) {
@@ -535,10 +533,8 @@
 
             } else { 
  
-                q('[data-field="final_text_label"]').textContent = 'Được Nhận:'; 
                 const amountPayable = tongHot - tongDong;
-                q('[data-field="final_amount"]').textContent = formatTotalCurrency(amountPayable); 
-                q('[data-field="final_formula_text"]').textContent = '=(2)-(1)'; 
+
                 qrContainer.style.display = 'none';
                 
                 listGiao.push({ name: kh.hoi_vien, amount: amountPayable });
