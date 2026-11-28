@@ -137,7 +137,17 @@
             margin-top: 0px; 
         } 
         .footer-left { width: 42%; font-size: 18pt; font-weight: bold; text-align: center; background-color: #ffffffa8; padding: 15px; border-radius: 15px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); border: 2px solid #fca202; }
-        .footer-right { width: 55%; background-color: #ffffffa8; padding: 15px; border-radius: 15px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); border: 2px solid #fca202; }
+        .footer-right { 
+            display: inline-block;
+            background-color: #ffffff;
+            padding: 15px 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+            margin: 0 auto;
+            text-align: left;
+            position: relative;
+            z-index: 5;    
+        }
         
         .footer-banner { padding: 5px; text-align: center; font-size: 14pt; color: white; margin-bottom: 5px; border-radius: 4px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
         .totals-table td { padding: 5px 7px; font-size: 16pt; }
@@ -276,9 +286,11 @@
             <div class="footer-container">
                 <div class="footer-right">
                     <table class="totals-table no-border">
-                        <tr><td class="font-bold">Tổng Tiền Đóng:</td><td class="text-right font-large font-bold" data-field="bill_tong_dong"></td><td style="width: 25px;" class="text-center">(1)</td><td class="text-blue font-bold" data-field="tong_tham"></td></tr>
-                        <tr><td class="font-bold">Tổng Tiền Hốt:</td><td class="text-right font-large font-bold" data-field="bill_tong_hot"></td><td class="text-center">(2)</td><td class="text-blue font-bold" data-field="tong_thao"></td></tr>
-                        <tr><td class="font-bold" data-field="final_text_label"></td><td class="text-right font-xlarge font-bold text-red" data-field="final_amount"></td><td class="text-center font-bold"></td><td class="text-center font-bold" data-field="final_formula_text"></td></tr>
+                        <tr>
+                            <td class="font-bold">Tổng Tiền Đóng:</td>
+                            <td class="text-right font-large font-bold" data-field="bill_tong_dong" style="font-size: 30pt; color: #d90000;"></td>
+                            <td class="text-blue font-bold" data-field="tong_tham" style="padding-left: 40px; color: #0275d8;"></td>
+                        </tr>
                     </table>
                 </div>
             </div>
