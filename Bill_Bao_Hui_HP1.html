@@ -274,14 +274,6 @@
             </div>
 
             <div class="footer-container">
-                 <div class="footer-left">
-                    <div class="footer-banner" data-field="footer_banner"></div>
-                    <span data-field="footer_hoi_vien"></span>
-                    <div class="footer-notes">
-                        <p data-field="ghi_chu_1"></p>
-                        <p data-field="ghi_chu_2"></p>
-                    </div>
-                </div>
                 <div class="footer-right">
                     <table class="totals-table no-border">
                         <tr><td class="font-bold">Tổng Tiền Đóng:</td><td class="text-right font-large font-bold" data-field="bill_tong_dong"></td><td style="width: 25px;" class="text-center">(1)</td><td class="text-blue font-bold" data-field="tong_tham"></td></tr>
@@ -439,17 +431,6 @@
             q('[data-field="ngay_tao_bill"]').textContent = kh.ngay_tao_bill || ''; 
             q('[data-field="dia_chi"]').textContent = kh.dia_chi || ''; 
 
-            const gc1 = q('[data-field="ghi_chu_1"]');
-            gc1.textContent = kh.ghi_chu_1 || ''; 
-            if (kh.color_ghi_chu_1 && kh.color_ghi_chu_1.trim() !== '' && !kh.color_ghi_chu_1.includes("_color")) {
-                gc1.style.color = kh.color_ghi_chu_1;
-            }
-
-            const gc2 = q('[data-field="ghi_chu_2"]');
-            gc2.textContent = kh.ghi_chu_2 || ''; 
-            if (kh.color_ghi_chu_2 && kh.color_ghi_chu_2.trim() !== '' && !kh.color_ghi_chu_2.includes("_color")) {
-                gc2.style.color = kh.color_ghi_chu_2;
-            }
 
             q('[data-field="summary_title_hui_vien"]').textContent = `Hụi Viên | ${kh.tong_so_day || 0} Dây, ${kh.tong_so_chan || 0} C`; 
             q('[data-field="summary_title_hui_chet"]').textContent = `Hụi Chết | ${kh.tong_so_chan_chet || 0} C`; 
@@ -511,21 +492,20 @@
                 });
             }
             
-            q('[data-field="footer_hoi_vien"]').textContent = kh.hoi_vien || ''; 
+
             q('[data-field="bill_tong_dong"]').textContent = formatTotalCurrency(kh.bill_tong_dong); 
             q('[data-field="bill_tong_hot"]').textContent = formatTotalCurrency(kh.bill_tong_hot); 
             q('[data-field="tong_tham"]').textContent = `Tổng Thăm: ${formatTotalCurrency(kh.tong_tham)}`; 
             q('[data-field="tong_thao"]').textContent = `Tổng Thảo: ${formatTotalCurrency(kh.tong_thao)}`;
             
-            const banner = q('[data-field="footer_banner"]'); 
+
             const tongDong = kh.bill_tong_dong || 0; 
             const tongHot = kh.bill_tong_hot || 0;
             const qrContainer = q('[data-field="qr_container"]');
             qrContainer.innerHTML = "";
 
             if (tongDong > tongHot) { 
-                banner.textContent = 'Chủ Hụi phải thu tiền Hụi Viên'; 
-                banner.style.backgroundColor = '#d90000'; 
+
                 q('[data-field="final_text_label"]').textContent = 'Phải Đóng:'; 
                 const amount = tongDong - tongHot;
                 q('[data-field="final_amount"]').textContent = formatTotalCurrency(amount); 
@@ -543,8 +523,7 @@
                 totalThu += amount;
 
             } else { 
-                banner.textContent = 'Hụi Viên được nhận tiền'; 
-                banner.style.backgroundColor = '#00b050'; 
+ 
                 q('[data-field="final_text_label"]').textContent = 'Được Nhận:'; 
                 const amountPayable = tongHot - tongDong;
                 q('[data-field="final_amount"]').textContent = formatTotalCurrency(amountPayable); 
