@@ -136,10 +136,19 @@
             background-repeat: no-repeat;
             margin-top: 0px; 
         } 
-        .footer-left { width: 42%; font-size: 18pt; font-weight: bold; text-align: center; background-color: #ffffffa8; padding: 15px; border-radius: 15px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); border: 2px solid #fca202; }
-        .footer-right { width: 55%; background-color: #ffffffa8; padding: 15px; border-radius: 15px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); border: 2px solid #fca202; }
         
-        .footer-banner { padding: 5px; text-align: center; font-size: 14pt; color: white; margin-bottom: 5px; border-radius: 4px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .footer-right { 
+                display: inline-block;
+            background-color: #ffffff;
+            padding: 15px 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+            margin: 0 auto;
+            text-align: left;
+            position: relative;
+            z-index: 5;
+        }
+        
         .totals-table td { padding: 5px 7px; font-size: 16pt; }
         .footer-right .totals-table { margin-bottom: 0; }
         .footer-right .totals-table td { vertical-align: middle; }
@@ -277,14 +286,7 @@
             </div>
 
             <div class="footer-container">
-                 <div class="footer-left">
-                    <div class="footer-banner" data-field="footer_banner"></div>
-                    <span data-field="footer_hoi_vien"></span>
-                    <div class="footer-notes">
-                        <p data-field="ghi_chu_1"></p>
-                        <p data-field="ghi_chu_2"></p>
-                    </div>
-                </div>
+
                 <div class="footer-right">
                     <table class="totals-table no-border">
                         <tr>
@@ -444,17 +446,7 @@
             q('[data-field="ngay_tao_bill"]').textContent = kh.ngay_tao_bill || ''; 
             q('[data-field="dia_chi"]').textContent = kh.dia_chi || ''; 
 
-            const gc1 = q('[data-field="ghi_chu_1"]');
-            gc1.textContent = kh.ghi_chu_1 || ''; 
-            if (kh.color_ghi_chu_1 && kh.color_ghi_chu_1.trim() !== '' && !kh.color_ghi_chu_1.includes("_color")) {
-                gc1.style.color = kh.color_ghi_chu_1;
-            }
 
-            const gc2 = q('[data-field="ghi_chu_2"]');
-            gc2.textContent = kh.ghi_chu_2 || ''; 
-            if (kh.color_ghi_chu_2 && kh.color_ghi_chu_2.trim() !== '' && !kh.color_ghi_chu_2.includes("_color")) {
-                gc2.style.color = kh.color_ghi_chu_2;
-            }
 
             q('[data-field="summary_title_hui_vien"]').textContent = `Hụi Viên | ${kh.tong_so_day || 0} Dây, ${kh.tong_so_chan || 0} C`; 
             q('[data-field="summary_title_hui_chet"]').textContent = `Hụi Chết | ${kh.tong_so_chan_chet || 0} C`; 
@@ -516,19 +508,15 @@
                 });
             }
             
-            q('[data-field="footer_hoi_vien"]').textContent = kh.hoi_vien || ''; 
             q('[data-field="bill_tong_dong"]').textContent = formatTotalCurrency(kh.bill_tong_dong); 
             q('[data-field="tong_tham"]').textContent = `Tổng Thăm: ${formatTotalCurrency(kh.tong_tham)}`; 
             
-            const banner = q('[data-field="footer_banner"]'); 
             const tongDong = kh.bill_tong_dong || 0; 
             const tongHot = kh.bill_tong_hot || 0;
             const qrContainer = q('[data-field="qr_container"]');
             qrContainer.innerHTML = "";
 
             if (tongDong > tongHot) { 
-                banner.textContent = 'Chủ Hụi phải thu tiền Hụi Viên'; 
-                banner.style.backgroundColor = '#d90000'; 
                 const amount = tongDong - tongHot;
                 
                 const qrRawData = kh.qr_bill_url; 
@@ -543,8 +531,6 @@
                 totalThu += amount;
 
             } else { 
-                banner.textContent = 'Hụi Viên được nhận tiền'; 
-                banner.style.backgroundColor = '#00b050'; 
                 const amountPayable = tongHot - tongDong;
                 qrContainer.style.display = 'none';
                 
