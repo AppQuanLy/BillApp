@@ -453,5 +453,74 @@
             });
         }
     </script>
+    <style>
+    .loi-lo-options {
+        margin: 0 auto 10px;
+        text-align: center;
+        font-weight: bold;
+    }
+
+    .loi-lo-options label {
+        cursor: pointer;
+    }
+
+    #bill-to-capture.hide-loi-lo .loi-lo-col {
+        display: none;
+    }
+
+    @media print {
+        .loi-lo-options {
+            display: none !important;
+        }
+    }
+</style>
+
+<script>
+    window.addEventListener('load', function () {
+        const bill = document.getElementById('bill-to-capture');
+        if (!bill) return;
+
+        const header = Array.from(bill.querySelectorAll('thead th'))
+            .find(cell => cell.textContent.trim() === 'LỜI LỖ');
+
+        const table = header?.closest('table');
+        if (!table) return;
+
+        const balanceRow = table.querySelector('tbody tr:last-child');
+        if (!balanceRow) return;
+
+        header.classList.add('loi-lo-col');
+
+        table.querySelectorAll('tbody tr').forEach(row => {
+            if (row !== balanceRow && row.cells.length) {
+                row.cells[row.cells.length - 1].classList.add('loi-lo-col');
+            }
+        });
+
+        const options = document.createElement('div');
+        options.className = 'loi-lo-options';
+        options.setAttribute('data-html2canvas-ignore', '');
+        options.innerHTML = `
+            <label>
+                <input type="checkbox" checked>
+                Hiển thị cột LỜI LỖ
+            </label>
+        `;
+        bill.before(options);
+
+        const checkbox = options.querySelector('input');
+        const balanceAmount = balanceRow.cells[balanceRow.cells.length - 1];
+
+        function updateVisibility() {
+            bill.classList.toggle('hide-loi-lo', !checkbox.checked);
+
+            // Ô số tiền cân bằng phủ các cột tiền đang hiển thị.
+            balanceAmount.colSpan = checkbox.checked ? 3 : 2;
+        }
+
+        checkbox.addEventListener('change', updateVisibility);
+        updateVisibility();
+    });
+</script>
 </body>
 </html>
