@@ -158,15 +158,25 @@
         .copy-btn { background-color: #5bc0de; } .copy-btn:hover { background-color: #31b0d5; }
         .share-btn { background-color: #5cb85c; } .share-btn:hover { background-color: #449d44; }
 
+        .bill-options { margin: 0 auto 10px; text-align: center; font-weight: bold; }
+        .bill-options label { cursor: pointer; }
+        #bill-to-capture.hide-loi-lo .loi-lo-col { display: none; }
+
         @media print {
             * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
-            .bill-controls { display: none !important; }
+            .bill-controls, .bill-options { display: none !important; }
             body { background-color: #fff; padding: 0; margin: 0; }
             .container { box-shadow: none; border: none; margin: auto; padding: 0; }
         }
     </style>
 </head>
 <body>
+    <div class="bill-options" data-html2canvas-ignore>
+        <label>
+            <input type="checkbox" id="show-loi-lo" checked>
+            Hiển thị cột LỜI LỖ
+        </label>
+    </div>
     <div class="container" id="bill-to-capture">
         
         <div class="header-section">
@@ -199,7 +209,7 @@
                         <th>KỲ</th>
                         <th>HỤI CHẾT</th>
                         <th>HỤI SỐNG</th>
-                        <th>LỜI LỖ</th>
+                        <th class="loi-lo-col">LỜI LỖ</th>
                     </tr>
                 </thead>
                 <tbody id="details-tbody">
@@ -227,11 +237,21 @@
                 const jsonData = decodeURIComponent(encodedData);
                 billData = JSON.parse(jsonData); 
                 generateBill(billData);
+                const showLoiLo = document.getElementById('show-loi-lo');
+                showLoiLo.addEventListener('change', updateLoiLoVisibility);
+                updateLoiLoVisibility();
             } catch (error) {
                 document.body.innerHTML = `<h2 style="color: red; text-align: center;">Lỗi!</h2><p style="text-align: center;">${error.message}</p>`;
                 console.error("Lỗi:", error);
             }
         };
+
+        function updateLoiLoVisibility() {
+            const showLoiLo = document.getElementById('show-loi-lo').checked;
+            const bill = document.getElementById('bill-to-capture');
+            bill.classList.toggle('hide-loi-lo', !showLoiLo);
+            bill.querySelector('.balance-amount').colSpan = showLoiLo ? 3 : 2;
+        }
 
         function formatCurrency(num) {
             if (typeof num !== 'number' || num === null) return '';
@@ -271,7 +291,7 @@
                         <td>${item.ky}</td>
                         <td class="text-right text-red text-bold">${formatCurrency(item.hui_chet)}</td>
                         <td class="text-right text-bold">${formatCurrency(item.hui_song)}</td>
-                        <td class="text-right text-bold ${loiLoClass}">${formatCurrency(item.loi_lo)}</td>
+                        <td class="loi-lo-col text-right text-bold ${loiLoClass}">${formatCurrency(item.loi_lo)}</td>
                     `;
                     tbody.appendChild(row);
 
@@ -292,7 +312,7 @@
                 <td colspan="6" style="background-color: rgba(217, 0, 0, 0.85); color: white;">TỔNG CỘNG</td>
                 <td class="text-right text-red">${formatCurrency(tongHuiChet)}</td>
                 <td class="text-right">${formatCurrency(tongHuiSong)}</td>
-                <td class="text-right ${tongLoiLoClass}">${formatCurrency(tongLoiLo)}</td>
+                <td class="loi-lo-col text-right ${tongLoiLoClass}">${formatCurrency(tongLoiLo)}</td>
             `;
             tbody.appendChild(totalRow);
             
@@ -308,7 +328,7 @@
             balanceRow.className = 'total-row'; 
             balanceRow.innerHTML = `
                 <td colspan="6" style="background-color: rgba(255, 249, 196, 0.85); color: #111;">Cân Bằng Hụi (Âm/Dương)</td>
-                <td colspan="3" class="${balanceClass}" style="background-color: rgba(255, 249, 196, 0.85); font-size: 18pt;">${formatCurrency(balance)}</td>
+                <td colspan="3" class="balance-amount ${balanceClass}" style="background-color: rgba(255, 249, 196, 0.85); font-size: 18pt;">${formatCurrency(balance)}</td>
             `;
             tbody.appendChild(balanceRow);
 
