@@ -81,7 +81,7 @@
             </table>
             
             <table class="details-table text-center">
-                <thead><tr><th style="width: 4%;">STT</th><th>Hụi Viên</th><th>SỐNG</th><th>CHẾT</th><th>Tiền Hốt</th><th>Tiền Đóng</th><th>Đúp</th><th>Được Nhận</th><th>Phải Đóng</th></tr></thead>
+                <thead><tr><th style="width: 4%;">STT</th><th>Hụi Viên</th><th>SỐNG</th><th>CHẾT</th><th>Tiền Hốt</th><th>Tiền Đóng</th><th>Được Nhận</th><th>Phải Đóng</th></tr></thead>
                 <tbody data-field="details_tbody"></tbody>
             </table>
         </div>
@@ -151,7 +151,7 @@
                         if ((d.khui || '').toLowerCase().includes('nợ')) {
                             row.innerHTML = `<td colspan="7" style="text-align: left; font-weight: bold;">${d.khui}</td><td class="font-bold">${formatCurrency(d.tien_dong)}</td><td colspan="3"></td>`;
                         } else {
-                            row.innerHTML = `<td>${sttCounter}</td><td class="font-bold text-red">${d.khui || ''}</td><td>${d.song || 0}</td><td>${d.chet || 0}</td><td>${formatCurrency(d.tien_hot)}</td><td>${formatCurrency(d.tien_dong)}</td><td>${d.dup || 0}</td><td class="font-bold text-green">${formatCurrency(d.tham)}</td><td class="font-bold text-red">${formatCurrency(d.thao)}</td>`;
+                            row.innerHTML = `<td>${sttCounter}</td><td class="font-bold text-red">${d.khui || ''}</td><td>${d.song || 0}</td><td>${d.chet || 0}</td><td>${formatCurrency(d.tien_hot)}</td><td>${formatCurrency(d.tien_dong)}</td><td class="font-bold text-green">${formatCurrency(d.tham)}</td><td class="font-bold text-red">${formatCurrency(d.thao)}</td>`;
                             sttCounter++;
                         }
                         detailsBody.appendChild(row);
