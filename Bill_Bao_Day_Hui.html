@@ -34,6 +34,7 @@
         .text-center { text-align: center; } 
         .font-bold { font-weight: bold; } 
         .text-red { color: #d90000; }
+        .text-green { color: #288b28; }
         
         .summary-table th { background-color: #d9e1f2; }
         .summary-table .highlight { background-color: #fff2cc; background-image: linear-gradient(to right, #f5e0a0, #fff2cc); } 
@@ -150,7 +151,7 @@
                         if ((d.khui || '').toLowerCase().includes('nợ')) {
                             row.innerHTML = `<td colspan="7" style="text-align: left; font-weight: bold;">${d.khui}</td><td class="font-bold">${formatCurrency(d.tien_dong)}</td><td colspan="3"></td>`;
                         } else {
-                            row.innerHTML = `<td>${sttCounter}</td><td class="font-bold text-red">${d.khui || ''}</td><td>${d.song || 0}</td><td>${d.chet || 0}</td><td>${formatCurrency(d.tien_hot)}</td><td>${formatCurrency(d.tien_dong)}</td><td>${d.dup || 0}</td><td class="font-bold text-red">${formatCurrency(d.tham)}</td><td>${formatCurrency(d.thao)}</td>`;
+                            row.innerHTML = `<td>${sttCounter}</td><td class="font-bold text-red">${d.khui || ''}</td><td>${d.song || 0}</td><td>${d.chet || 0}</td><td>${formatCurrency(d.tien_hot)}</td><td>${formatCurrency(d.tien_dong)}</td><td>${d.dup || 0}</td><td class="font-bold text-green">${formatCurrency(d.tham)}</td><td class="font-bold text-red">${formatCurrency(d.thao)}</td>`;
                             sttCounter++;
                         }
                         detailsBody.appendChild(row);
