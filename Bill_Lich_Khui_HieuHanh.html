@@ -18,7 +18,7 @@
 
         /* --- CSS KHUNG BILL (CẤU TRÚC 3 KHỐI) --- */
         .container {
-            width: 28cm;
+            width: 30cm;
             margin: auto;
             border-radius: 12px;
             box-shadow: 0 4px 15px rgba(0,0,0,0.15);
@@ -173,6 +173,22 @@
             .bill-controls { display: none !important; }
             body { background-color: #fff; padding: 0; margin: 0; }
             .container { box-shadow: none; border: none; margin: auto; padding: 0; }
+        }
+        /* Đánh dấu kỳ cuối theo ngày in lịch */
+        #details-tbody tr.ky-cuoi > td {
+            background-color: #ffe2e2;
+            border-top: 2px solid #ce2029;
+            border-bottom: 2px solid #ce2029;
+            color: #850f19;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+        #details-tbody tr.ky-cuoi > td:first-child { border-left: 2px solid #ce2029; }
+        #details-tbody tr.ky-cuoi > td:last-child { border-right: 2px solid #ce2029; }
+        #details-tbody tr.ky-cuoi > td:nth-child(6) {
+            background-color: #b51420;
+            color: white;
+            font-weight: bold;
         }
     </style>
 </head>
@@ -405,6 +421,7 @@
 
                         todaysHuis.push({
                             ...hui,
+                            laKyCuoi: ky === maxKy,
                             ky: `${ky}/${maxKy}`,
                             trang_thai: trangThaiKhui
                         });
@@ -422,7 +439,7 @@
             tbody.innerHTML = `<tr><td colspan="8">Không có lịch khui hụi trong ngày.</td></tr>`;
         } else {
             tbody.innerHTML = todaysHuis.map((item, idx) => `
-                <tr>
+                <tr class="${item.laKyCuoi ? 'ky-cuoi' : ''}">
                     <td>${idx + 1}</td>
                     <td class="text-left">${item.ten_hui || ''}</td>
                     <td>${item.ngay_khui || ''}</td>
