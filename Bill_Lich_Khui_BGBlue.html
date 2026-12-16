@@ -107,6 +107,22 @@
         @media print {
             .bill-controls { display: none !important; }
         }
+        /* Đánh dấu kỳ cuối theo ngày in lịch */
+        #details-tbody tr.ky-cuoi > td {
+            background-color: #ffe2e2;
+            border-top: 2px solid #ce2029;
+            border-bottom: 2px solid #ce2029;
+            color: #850f19;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+        #details-tbody tr.ky-cuoi > td:first-child { border-left: 2px solid #ce2029; }
+        #details-tbody tr.ky-cuoi > td:last-child { border-right: 2px solid #ce2029; }
+        #details-tbody tr.ky-cuoi > td:nth-child(6) {
+            background-color: #b51420;
+            color: white;
+            font-weight: bold;
+        }
     </style>
 </head>
 <body>
@@ -220,6 +236,7 @@
                             ngay_khui: hui.ngay_khui,
                             gio_dau: hui.gio_dau,
                             ky_han_text: hui.ky_han_text,
+                            laKyCuoi: ky === maxKy,
                             ky: `${ky}/${maxKy}`,
                             tien_hui: hui.tien_hui
                         });
@@ -236,6 +253,7 @@
         } else {
             todaysHuis.forEach((item, index) => {
                 const row = document.createElement('tr');
+                if (item.laKyCuoi) row.classList.add('ky-cuoi');
                 row.innerHTML = `
                     <td>${index + 1}</td>
                     <td class="text-left">${item.ten_hui}</td>
