@@ -363,7 +363,7 @@
         }
 
         function downloadBillAsImage(element) {
-            const filename = `PhieuGiaoHui_${billData.hui_vien_ten || 'bill'}.png`;
+            const filename = `PhieuGiaoHui_${billData.hui_vien_ten || 'bill'}.jpg`;
             captureBill(element, canvas => {
                 const link = document.createElement('a');
                 link.download = filename;
@@ -383,7 +383,7 @@
         }
 
         async function shareBillAsImage(element) {
-            const filename = `PhieuGiaoHui_${billData.hui_vien_ten}.png`;
+            const filename = `PhieuGiaoHui_${billData.hui_vien_ten}.jpg`;
             const textshare = `Phiếu giao hụi của ${billData.hui_vien_ten}.`;
             if (!navigator.share) {
                 alert('Trình duyệt không hỗ trợ chức năng này. Vui lòng dùng nút "Copy Bill".');
