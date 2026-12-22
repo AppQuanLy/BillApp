@@ -19,7 +19,7 @@
 
         /* --- CSS KHUNG BILL (3 KHỐI) --- */
         .container {
-            width: 32cm;
+            width: 33cm;
             margin: auto;
             border-radius: 12px;
             box-shadow: 0 4px 15px rgba(0,0,0,0.15);
@@ -164,8 +164,12 @@
         .share-btn { background-color: #5cb85c; } .share-btn:hover { background-color: #449d44; }
 
         .bill-options { margin: 0 auto 10px; text-align: center; font-weight: bold; }
-        .bill-options label { cursor: pointer; }
-        #bill-to-capture.hide-loi-lo .loi-lo-col { display: none; }
+        .bill-options label { display: inline-block; margin: 3px 8px; cursor: pointer; }
+        #bill-to-capture.hide-loi-lo .loi-lo-col,
+        #bill-to-capture.hide-ky_hot [data-hot-column="ky_hot"],
+        #bill-to-capture.hide-ngay_hot [data-hot-column="ngay_hot"],
+        #bill-to-capture.hide-tham_hot [data-hot-column="tham_hot"],
+        #bill-to-capture.hide-tien_hot [data-hot-column="tien_hot"] { display: none; }
 
         @media print {
             * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
@@ -180,6 +184,22 @@
         <label>
             <input type="checkbox" id="show-loi-lo" checked>
             Hiển thị cột LỜI LỖ
+        </label>
+        <label>
+            <input type="checkbox" data-toggle-hot-column="ky_hot" checked>
+            Hiển thị cột KỲ HỐT
+        </label>
+        <label>
+            <input type="checkbox" data-toggle-hot-column="ngay_hot" checked>
+            Hiển thị cột NGÀY HỐT
+        </label>
+        <label>
+            <input type="checkbox" data-toggle-hot-column="tham_hot" checked>
+            Hiển thị cột THĂM HỐT
+        </label>
+        <label>
+            <input type="checkbox" data-toggle-hot-column="tien_hot" checked>
+            Hiển thị cột TIỀN HỐT
         </label>
     </div>
     <div class="container" id="bill-to-capture">
@@ -212,6 +232,10 @@
                         <th>TIỀN HỤI</th>
                         <th class="khui-col">KỲ HẠN</th>
                         <th>KỲ</th>
+                        <th data-hot-column="ky_hot">KỲ HỐT</th>
+                        <th data-hot-column="ngay_hot">NGÀY HỐT</th>
+                        <th data-hot-column="tham_hot">THĂM HỐT</th>
+                        <th data-hot-column="tien_hot">TIỀN HỐT</th>
                         <th>HỤI CHẾT</th>
                         <th>HỤI SỐNG</th>
                         <th class="loi-lo-col">LỜI LỖ</th>
@@ -243,18 +267,30 @@
                 billData = JSON.parse(jsonData); 
                 generateBill(billData);
                 const showLoiLo = document.getElementById('show-loi-lo');
-                showLoiLo.addEventListener('change', updateLoiLoVisibility);
-                updateLoiLoVisibility();
+                showLoiLo.addEventListener('change', updateColumnVisibility);
+                document.querySelectorAll('[data-toggle-hot-column]').forEach(checkbox => {
+                    checkbox.addEventListener('change', updateColumnVisibility);
+                });
+                updateColumnVisibility();
             } catch (error) {
                 document.body.innerHTML = `<h2 style="color: red; text-align: center;">Lỗi!</h2><p style="text-align: center;">${error.message}</p>`;
                 console.error("Lỗi:", error);
             }
         };
 
-        function updateLoiLoVisibility() {
+        function updateColumnVisibility() {
             const showLoiLo = document.getElementById('show-loi-lo').checked;
             const bill = document.getElementById('bill-to-capture');
             bill.classList.toggle('hide-loi-lo', !showLoiLo);
+            let visibleHotColumns = 0;
+            document.querySelectorAll('[data-toggle-hot-column]').forEach(checkbox => {
+                bill.classList.toggle('hide-' + checkbox.dataset.toggleHotColumn, !checkbox.checked);
+                if (checkbox.checked) visibleHotColumns++;
+            });
+
+            bill.querySelectorAll('.totals-label').forEach(cell => {
+                cell.colSpan = 6 + visibleHotColumns;
+            });
             bill.querySelector('.balance-amount').colSpan = showLoiLo ? 3 : 2;
         }
 
@@ -294,10 +330,22 @@
                         <td class="text-right">${formatCurrency(item.so_tien)}</td>
                         <td class="khui-col">${item.khui}</td>
                         <td>${item.ky}</td>
+                        <td data-hot-column="ky_hot"></td>
+                        <td data-hot-column="ngay_hot"></td>
+                        <td data-hot-column="tham_hot" class="text-right"></td>
+                        <td data-hot-column="tien_hot" class="text-right"></td>
                         <td class="text-right text-red text-bold">${formatCurrency(item.hui_chet)}</td>
                         <td class="text-right text-bold">${formatCurrency(item.hui_song)}</td>
                         <td class="loi-lo-col text-right text-bold ${loiLoClass}">${formatCurrency(item.loi_lo)}</td>
                     `;
+                    row.querySelectorAll('[data-hot-column]').forEach(cell => {
+                        const field = cell.dataset.hotColumn;
+                        const value = item[field];
+                        const isAmount = field === 'tham_hot' || field === 'tien_hot';
+                        cell.textContent = isAmount && typeof value === 'number'
+                            ? formatCurrency(value)
+                            : (value ?? '');
+                    });
                     tbody.appendChild(row);
 
                     tongHuiChet += item.hui_chet || 0;
@@ -314,7 +362,7 @@
             const totalRow = document.createElement('tr');
             totalRow.className = 'total-row';
             totalRow.innerHTML = `
-                <td colspan="6" style="background-color: rgba(217, 0, 0, 0.85); color: white;">TỔNG CỘNG</td>
+                <td colspan="10" class="totals-label" style="background-color: rgba(217, 0, 0, 0.85); color: white;">TỔNG CỘNG</td>
                 <td class="text-right text-red">${formatCurrency(tongHuiChet)}</td>
                 <td class="text-right">${formatCurrency(tongHuiSong)}</td>
                 <td class="loi-lo-col text-right ${tongLoiLoClass}">${formatCurrency(tongLoiLo)}</td>
@@ -332,7 +380,7 @@
             const balanceRow = document.createElement('tr');
             balanceRow.className = 'total-row'; 
             balanceRow.innerHTML = `
-                <td colspan="6" style="background-color: rgba(255, 249, 196, 0.85); color: #111;">Cân Bằng Hụi (Âm/Dương)</td>
+                <td colspan="10" class="totals-label" style="background-color: rgba(255, 249, 196, 0.85); color: #111;">Cân Bằng Hụi (Âm/Dương)</td>
                 <td colspan="3" class="balance-amount ${balanceClass}" style="background-color: rgba(255, 249, 196, 0.85); font-size: 18pt;">${formatCurrency(balance)}</td>
             `;
             tbody.appendChild(balanceRow);
