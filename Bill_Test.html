@@ -351,8 +351,9 @@
                 loiLoRow.style.color = isLoss ? '#ff0000' : '#0000ff';
                 const loiLoValue = loiLoRow.querySelector('[data-field="loi_lo"]');
                 loiLoValue.style.color = loiLoRow.style.color;
-                loiLoValue.textContent = typeof loiLoRaw === 'number'
-                    ? loiLoRaw.toLocaleString('vi-VN') : loiLoText;
+                loiLoValue.textContent = Number(
+                    loiLoText.replace(/[.,\s₫đ]/gi, '').replace(/VND/gi, '')
+                ).toLocaleString('vi-VN');
                 loiLoRow.style.display = '';
             } else {
                 loiLoRow.style.display = 'none';
