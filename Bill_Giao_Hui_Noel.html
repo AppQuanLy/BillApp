@@ -276,6 +276,10 @@
                     <td>Giao</td>
                     <td class="value" data-field="giao_tong_tien"></td>
                 </tr>
+                <tr id="loi-lo-row" style="display: none; font-weight: bold;">
+                    <td id="loi-lo-label"></td>
+                    <td class="value" data-field="loi_lo"></td>
+                </tr>
             </tbody>
         </table>
         
@@ -337,6 +341,26 @@
                 truDupRow.style.display = 'none';
             }
             
+            // Xử lý dòng Lời / Lỗ
+            const loiLoRow = document.getElementById('loi-lo-row');
+            const loiLoRaw = data.loi_lo;
+            const loiLoText = loiLoRaw == null ? '' : String(loiLoRaw).trim();
+            const loiLoNumber = typeof loiLoRaw === 'number' ? loiLoRaw :
+                Number(loiLoText.replace(/[.,\s₫đ]/gi, '').replace(/VND/gi, ''));
+            if (loiLoText !== '' && Number.isFinite(loiLoNumber)) {
+                const isLoss = loiLoNumber < 0;
+                const loiLoColor = isLoss ? '#ff0000' : '#00b050';
+                const loiLoLabel = document.getElementById('loi-lo-label');
+                const loiLoValue = loiLoRow.querySelector('[data-field="loi_lo"]');
+                loiLoLabel.textContent = isLoss ? 'Lỗ' : 'Lời';
+                loiLoLabel.style.color = loiLoColor;
+                loiLoValue.style.color = loiLoColor;
+                loiLoValue.textContent = loiLoNumber.toLocaleString('vi-VN');
+                loiLoRow.style.display = '';
+            } else {
+                loiLoRow.style.display = 'none';
+            }
+
             document.querySelector('[data-field="signer_ben_nhan"]').textContent = data.hui_vien_ten || '';
             document.querySelector('[data-field="signer_ben_giao"]').textContent = data.chu_hui_ten || '';
             
