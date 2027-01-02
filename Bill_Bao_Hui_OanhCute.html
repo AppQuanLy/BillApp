@@ -90,8 +90,24 @@
             z-index: 10;
         }
         
-        .qr-code { width: 180px; height: 180px; position: absolute; right: 35px; top: 30px; background-color: white; padding: 5px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); border: 2px solid #fa0291; }
-        .qr-code img { width: 100%; height: 100%; display: block; }
+        .qr-code {
+            width: 180px;
+            height: 180px;
+            position: relative;
+            margin: 15px auto 0;
+            background-color: white;
+            padding: 5px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border: 2px solid #fa0291;
+            box-sizing: content-box;
+        }
+        
+        .qr-code img {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
 
         .info-panel button { padding: 10px 20px; font-size: 14px; font-weight: bold; }
         .download-btn { background-color: #0275d8; } .download-btn:hover { background-color: #025aa5; }
@@ -256,7 +272,7 @@
                     <p >Ngày: <span data-field="ngay_tao_bill"></span></p>
                 </div>
                 
-                <div class="qr-code" data-field="qr_container"></div>
+                
             </div>
 
             <div class="bill-body-content">
@@ -280,6 +296,7 @@
                         <p data-field="ghi_chu_2"></p>
                     </div>
                 </div>
+                <div class="qr-code" data-field="qr_container"></div>
                 <div class="footer-right">
                     <table class="totals-table no-border">
                         <tr><td class="font-bold">Tổng Tiền Đóng:</td><td class="text-right font-large font-bold" data-field="bill_tong_dong"></td><td style="width: 25px;" class="text-center">(1)</td><td class="text-blue font-bold" data-field="tong_tham"></td></tr>
